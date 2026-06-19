@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jamil's Premium Life Engine</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: #f8fafc;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 30px -5px rgba(15, 118, 110, 0.05), 0 4px 12px -2px rgba(15, 118, 110, 0.03);
+    }
+    .premium-gradient {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 50%, #115e59 100%);
+    }
+    .task-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .task-card:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+    /* Simple CSS Confetti Animation */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 3s linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    /* Hide scrollbars */
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen pb-20 relative overflow-x-hidden">
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+  <!-- Header Panel -->
+  <header class="premium-gradient text-white pt-8 pb-16 px-5 rounded-b-[3rem] shadow-xl relative">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent)] pointer-events-none rounded-b-[3rem]"></div>
+    
+    <div class="max-w-md mx-auto">
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-inner">
+            <i data-lucide="sparkles" class="w-6 h-6 text-teal-200 animate-pulse"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold tracking-tight">জ্যামিল এর লাইফ ইঞ্জিন</h1>
+            <p class="text-[11px] text-teal-100 flex items-center gap-1">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              আজকের দিনটি সফল করুন ইনশাআল্লাহ
+            </p>
+          </div>
+        </div>
+        
+        <!-- Quick Stats Top Button/Badge -->
+        <div class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-xs flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i>
+          <span id="user-badge" class="font-bold text-teal-50">দ্বীনের মুসাফির</span>
+        </div>
+      </div>
+
+      <!-- Main Progress Dial Card (Premium Circular & Bar design) -->
+      <div class="bg-white/10 backdrop-blur-md p-5 rounded-3xl border border-white/20 shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-2 gap-4 items-center">
+          <div>
+            <span class="text-xs text-teal-100 block">আজকের সার্বিক স্কোর</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span class="text-4xl font-extrabold" id="progress-percentage">0%</span>
+              <span class="text-xs text-teal-200" id="xp-counter">+0 XP অর্জিত</span>
+            </div>
+            
+            <div class="mt-4 space-y-1">
+              <div class="flex justify-between text-[11px] text-teal-100">
+                <span>সম্পন্ন টাস্ক</span>
+                <span id="progress-count-label" class="font-bold">০/৩৪</span>
+              </div>
+              <div class="w-full bg-teal-950/40 rounded-full h-2 overflow-hidden border border-white/5">
+                <div id="progress-bar-fill" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-full w-0 transition-all duration-700 ease-out"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Ring / Stat -->
+          <div class="flex flex-col items-center justify-center border-l border-white/10 pl-4">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="absolute w-full h-full transform -rotate-90">
+                <circle cx="40" cy="40" r="34" stroke="currentColor" class="text-teal-900/40" stroke-width="6" fill="transparent"/>
+                <circle cx="40" cy="40" r="34" stroke="currentColor" class="text-emerald-300 transition-all duration-700 ease-out" stroke-width="6" fill="transparent" stroke-dasharray="213.6" id="svg-circle-fill" stroke-dashoffset="213.6"/>
+              </svg>
+              <div class="text-center">
+                <span class="text-xl font-bold block leading-none" id="streak-days">0</span>
+                <span class="text-[9px] text-teal-200 uppercase tracking-wider block mt-1">STREAK 🔥</span>
+              </div>
+            </div>
+            <p class="text-[10px] text-teal-100 mt-2 text-center font-medium" id="encouraging-quote">“আল্লাহর নিকট প্রিয় আমল তা-ই, যা নিয়মিত করা হয়।”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-md mx-auto px-4 -mt-10 relative z-10">
+
+    <!-- Active Formula Banner with beautiful glow -->
+    <section class="bg-white rounded-3xl p-4 custom-shadow mb-6 border border-teal-50 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-teal-50 p-3 rounded-2xl text-teal-600">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">চলতি মাস্টারি ফর্মুলা</span>
+          <span class="text-sm font-bold text-slate-700">WordPress <span class="text-teal-600">💸</span> + Django <span class="text-teal-600">🚀</span> + English <span class="text-teal-600">🌍</span></span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-teal-700 font-bold text-[10px] px-2.5 py-1 rounded-full border border-teal-100">PHASE 1</span>
+    </section>
+
+    <!-- NEW: Segmented Control for Daily vs Monthly view switcher -->
+    <div class="bg-slate-200/60 p-1.5 rounded-2xl flex mb-6 border border-slate-200/30">
+      <button onclick="switchView('daily')" id="view-btn-daily" class="flex-1 py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 bg-white text-teal-800 shadow-sm">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i>আজকের কাজ
+      </button>
+      <button onclick="switchView('monthly')" id="view-btn-monthly" class="flex-1 py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-800">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>মাসিক ক্যালেন্ডার
+      </button>
+    </div>
+
+    <!-- VIEW 1: DAILY VIEW CONTAINER -->
+    <div id="daily-view" class="space-y-4">
+      <!-- Interactive Tools: Search, Filter Tabs and Statistics Toggle -->
+      <div class="space-y-4">
+        <!-- Search Bar -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-3.5"></i>
+          <input type="text" id="search-input" oninput="handleSearch()" placeholder="টাস্ক খুঁজুন বা টাইপ করুন..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-100 rounded-2xl text-xs focus:outline-none focus:border-teal-500 custom-shadow transition-all">
+        </div>
+
+        <!-- Dynamic Filters Group -->
+        <div class="flex gap-1.5 overflow-x-auto pb-2 scrollbar-none" id="filter-tabs">
+          <button onclick="filterCategory('all')" id="tab-all" class="px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-teal-600 text-white shadow-md transition-all flex items-center gap-1.5">
+            <i data-lucide="grid" class="w-3.5 h-3.5"></i>সবগুলো
+          </button>
+          <button onclick="filterCategory('namaz')" id="tab-namaz" class="px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 hover:bg-teal-50 border border-slate-100/50 transition-all flex items-center gap-1.5">
+            🕌 সালাত ও কুরআন
+          </button>
+          <button onclick="filterCategory('dhikr')" id="tab-dhikr" class="px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 hover:bg-teal-50 border border-slate-100/50 transition-all flex items-center gap-1.5">
+            📿 জিকির ও দোয়া
+          </button>
+          <button onclick="filterCategory('career')" id="tab-career" class="px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 hover:bg-teal-50 border border-slate-100/50 transition-all flex items-center gap-1.5">
+            💼 ক্যারিয়ার ও স্টাডি
+          </button>
+          <button onclick="filterCategory('lifestyle')" id="tab-lifestyle" class="px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 hover:bg-teal-50 border border-slate-100/50 transition-all flex items-center gap-1.5">
+            🌱 লাইফস্টাইল
+          </button>
+        </div>
+
+        <!-- Sub-Filter for Task State -->
+        <div class="flex gap-2 justify-end text-[11px] text-slate-500 px-1">
+          <button onclick="setStatusFilter('all')" id="status-all" class="font-semibold text-teal-600">সব (৩৪)</button>
+          <span class="text-slate-300">|</span>
+          <button onclick="setStatusFilter('pending')" id="status-pending" class="hover:text-teal-600">বাকি আছে</button>
+          <span class="text-slate-300">|</span>
+          <button onclick="setStatusFilter('completed')" id="status-completed" class="hover:text-teal-600">সম্পন্ন</button>
+        </div>
+      </div>
+
+      <!-- Active Task Checklist Container -->
+      <section class="space-y-3" id="tasks-holder">
+        <!-- Generated Tasks will dynamically appear here -->
+      </section>
+
+      <!-- Weekly Performance History -->
+      <section class="bg-white rounded-3xl p-5 custom-shadow border border-slate-100">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xs font-bold text-slate-800 flex items-center gap-2 uppercase tracking-wider">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-teal-600"></i>
+            বিগত ৭ দিনের পারফরম্যান্স লগ
+          </h3>
+          <span class="text-[10px] text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full font-bold">লাইভ ট্র্যাকার</span>
+        </div>
+        
+        <!-- Styled Micro Bars representing the last 7 days -->
+        <div class="grid grid-cols-7 gap-3 pt-2 text-center items-end h-28" id="history-chart">
+          <!-- Bars will be inserted dynamically -->
+        </div>
+      </section>
+
+      <!-- Core Controls / Operations Bar -->
+      <section class="grid grid-cols-2 gap-3">
+        <button onclick="openResetModal()" class="py-3.5 px-4 bg-teal-50 text-teal-700 font-bold text-xs rounded-2xl hover:bg-teal-100 border border-teal-100 transition-all flex items-center justify-center gap-2 custom-shadow">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          নতুন দিন শুরু করুন
+        </button>
+        <button onclick="confirmMarkAll()" class="py-3.5 px-4 bg-teal-600 text-white font-bold text-xs rounded-2xl hover:bg-teal-700 shadow-md transition-all flex items-center justify-center gap-2">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          সব সম্পন্ন মার্ক করুন
+        </button>
+      </section>
+    </div>
+
+    <!-- VIEW 2: MONTHLY CALENDAR VIEW CONTAINER (Initially Hidden) -->
+    <div id="monthly-view" class="space-y-5 hidden">
+      
+      <!-- Interactive Monthly Calendar Widget -->
+      <section class="bg-white rounded-3xl p-5 custom-shadow border border-slate-100">
+        <!-- Calendar Header Controls -->
+        <div class="flex justify-between items-center mb-5 border-b border-slate-100 pb-4">
+          <button onclick="changeMonth(-1)" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-all">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <h3 id="calendar-month-year" class="text-sm font-bold text-slate-800">জুন ২০২৬</h3>
+          <button onclick="changeMonth(1)" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-all">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Calendar Weekday Header Labels -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-2">
+          <span>শনি</span>
+          <span>রবি</span>
+          <span>সোম</span>
+          <span>মঙ্গল</span>
+          <span>বুধ</span>
+          <span>বৃহ</span>
+          <span>শুক্র</span>
+        </div>
+
+        <!-- Monthly Calendar Grid Days container -->
+        <div class="grid grid-cols-7 gap-1.5 text-center font-bold" id="calendar-days-grid">
+          <!-- Calendar dynamic slots rendered by JS -->
+        </div>
+
+        <!-- Color Legend Info Panel -->
+        <div class="flex justify-between items-center mt-5 pt-4 border-t border-slate-100 text-[9px] text-slate-400">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-200"></span> ০%</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span> ১% - ৩৯%</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-teal-500"></span> ৪০% - ৭৯%</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> ৮০%+</span>
+        </div>
+      </section>
+
+      <!-- Monthly Analytics Overview Cards -->
+      <section class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-3 border border-slate-100 custom-shadow text-center">
+          <span class="text-[9px] text-slate-400 font-semibold block uppercase">গড় প্রোগ্রেস</span>
+          <span id="monthly-avg" class="text-base font-extrabold text-teal-600 block mt-1">০%</span>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-100 custom-shadow text-center">
+          <span class="text-[9px] text-slate-400 font-semibold block uppercase">সফল দিন (৮০%+)</span>
+          <span id="monthly-perfect" class="text-base font-extrabold text-emerald-600 block mt-1">০ দিন</span>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-slate-100 custom-shadow text-center">
+          <span class="text-[9px] text-slate-400 font-semibold block uppercase">সক্রিয় দিন</span>
+          <span id="monthly-active" class="text-base font-extrabold text-indigo-600 block mt-1">০ দিন</span>
+        </div>
+      </section>
+
+      <!-- Interactive Day Detail Tooltip Card -->
+      <div id="day-detail-panel" class="bg-teal-50/50 border border-teal-100/60 rounded-3xl p-4 text-center hidden">
+        <span class="text-[10px] text-teal-700 font-bold uppercase tracking-wider block" id="detail-date-label">১৮ই জুন ২০২৬</span>
+        <p class="text-xs text-slate-600 mt-1" id="detail-desc">সেই দিনে ৯০% কাজ শেষ করেছেন এবং ৪২০ XP অর্জন করেছেন!</p>
+      </div>
+    </div>
+
+    <!-- Important Resources (User Links Interface Redesigned) -->
+    <section class="bg-white rounded-3xl p-5 custom-shadow my-6 border border-slate-100">
+      <h3 class="text-xs font-bold text-slate-800 mb-4 flex items-center gap-2 uppercase tracking-wider">
+        <i data-lucide="external-link" class="w-4 h-4 text-teal-600"></i>
+        সহায়ক লিংক ও রিসোর্স সেন্টার
+      </h3>
+      <div class="space-y-3">
+        <!-- Facebook Video Link -->
+        <a href="https://www.facebook.com/share/v/1bpctsWmcE/" target="_blank" class="flex items-center justify-between p-3.5 rounded-2xl bg-teal-50/20 hover:bg-teal-50 border border-teal-100/50 transition-all group">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+              <i data-lucide="video" class="w-4.5 h-4.5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-700 block group-hover:text-teal-700 transition-colors">প্রেরণাদায়ক ফেসবুক ভিডিও</span>
+              <span class="text-[10px] text-slate-400 block">ইসলামিক জিকির ও জীবনধারা সম্পর্কিত নির্দেশনা</span>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-teal-600 opacity-50 group-hover:opacity-100 transition-all"></i>
+        </a>
+
+        <!-- Health Guide Banner -->
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-amber-50/30 border border-amber-100/60">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i data-lucide="heart-pulse" class="w-4.5 h-4.5"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-slate-700 block">ডাঃ জাহাঙ্গীর কবির স্যারের নির্দেশিকা</span>
+            <p class="text-[10.5px] text-slate-500 leading-relaxed mt-0.5">পর্যাপ্ত পানি পান, শর্করা নিয়ন্ত্রণ ও ফাস্টিং এর মাধ্যমে শরীরকে বিষমুক্ত রাখুন। সুস্বাস্থ্যই ইবাদতের অন্যতম প্রধান চাবিকাঠি।</p>
+          </div>
+        </div>
+
+        <!-- Academic / Work report guidelines -->
+        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-indigo-50/30 border border-indigo-100/60">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+            <i data-lucide="file-check" class="w-4.5 h-4.5"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-slate-700 block">রিপোর্ট রাইটিং গাইডলাইন</span>
+            <p class="text-[10.5px] text-slate-500 leading-relaxed mt-0.5">একাডেমিক ক্লাস প্রিপারেশনের পাশাপাশি প্রফেশনাল রিপোর্ট রাইটিং-এর মাধ্যমে ক্যারিয়ার প্রস্তুতি জোরদার করুন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avoid/Warning Box -->
+    <section class="bg-rose-50/70 border border-rose-100 rounded-3xl p-5 mb-8">
+      <h3 class="text-xs font-bold text-rose-800 mb-3 flex items-center gap-2 uppercase tracking-wider">
+        <i data-lucide="ban" class="w-4 h-4 text-rose-700"></i>
+        🚫 জ্যামিল, এগুলো স্পর্শ করবে না (Phase 1)
+      </h3>
+      <div class="grid grid-cols-2 gap-2 text-[10.5px] text-rose-800">
+        <div class="bg-white/80 p-2 rounded-xl border border-rose-100/50">
+          <strong>Laravel:</strong> এখন না!
+        </div>
+        <div class="bg-white/80 p-2 rounded-xl border border-rose-100/50">
+          <strong>AI Automation:</strong> Phase 2 তে
+        </div>
+        <div class="bg-white/80 p-2 rounded-xl border border-rose-100/50">
+          <strong>React JS:</strong> Phase 2 তে
+        </div>
+        <div class="bg-white/80 p-2 rounded-xl border border-rose-100/50">
+          <strong>IELTS prep:</strong> গ্র্যাজুয়েশন শেষে
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Footer -->
+    <footer class="text-center space-y-2">
+      <div class="inline-flex items-center gap-2 bg-teal-50 px-4 py-1.5 rounded-full text-[10px] text-teal-700 font-semibold border border-teal-100">
+        <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+        “নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে।”
+      </div>
+      <p class="text-[10px] text-slate-400">&copy; Jamil's Smart Life Dashboard 2026. Built with Clean Code & Iman.</p>
+    </footer>
+
+  </main>
+
+  <!-- Premium Custom Confirmation Modal -->
+  <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center p-4 z-50 transition-opacity duration-300">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-300">
+      <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+        <i data-lucide="help-circle" class="w-6 h-6" id="modal-icon"></i>
+      </div>
+      <h4 class="text-base font-bold text-slate-800" id="modal-title">নতুন দিন শুরু</h4>
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed" id="modal-desc">আজকের সফল কাজের রুটিন রিসেট করে কি নতুন দিনের ট্র্যাকিং শুরু করতে চান? এটি আজকের সম্পন্ন করা টাস্কগুলো রিসেট করে দিবে।</p>
+      
+      <div class="flex gap-3 mt-6">
+        <button onclick="closeModal()" class="flex-1 py-3 text-xs bg-slate-100 text-slate-600 font-bold rounded-xl hover:bg-slate-200 transition-all">বাতিল</button>
+        <button id="modal-confirm-btn" class="flex-1 py-3 text-xs bg-teal-600 text-white font-bold rounded-xl hover:bg-teal-700 shadow-md transition-all">হ্যাঁ, শুরু করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete 34 Custom Task Database with detailed points (XP value) and Category mapping
+    const DEFAULT_TASKS = [
+      // 🕌 সালাত ও কুরআন (namaz)
+      { id: 't1', text: 'তাহাজ্জুদ ৪ রাকআত আদায় করা', cat: 'namaz', xp: 40 },
+      { id: 't2', text: 'তাহিয়্যাতুল মসজিদ ২ রাকআত সালাত', cat: 'namaz', xp: 20 },
+      { id: 't3', text: 'বিতর ৩ রাকআত সালাত আদায়', cat: 'namaz', xp: 25 },
+      { id: 't4', text: 'আজান এর সঠিক উত্তর দেয়া ও দুয়া করা', cat: 'namaz', xp: 15 },
+      { id: 't5', text: 'কুরআন তিলাওয়াত (কমপক্ষে ২০ আয়াত)', cat: 'namaz', xp: 35 },
+      { id: 't6', text: 'সুরা মূলক তিলাওয়াত বা শোনা (রাতে ঘুমানোর আগে)', cat: 'namaz', xp: 30 },
+      { id: 't7', text: 'সুরা বাকারার শেষ ৩ আয়াত তিলাওয়াত', cat: 'namaz', xp: 15 },
+      { id: 't8', text: 'মুনাজাতে মকবুল থেকে প্রতিদিন কিছু অংশ পাঠ', cat: 'namaz', xp: 20 },
+
+      // 📿 জিকির ও দোয়া (dhikr)
+      { id: 't9', text: 'আস্তাগফিরুল্লাহ পাঠ (১,০০০ বার)', cat: 'dhikr', xp: 50 },
+      { id: 't10', text: 'দুরুদে ইব্রাহিম পাঠ (১,০০০ বার)', cat: 'dhikr', xp: 50 },
+      { id: 't11', text: 'সুবাহানাল্লাহ (২০০ বার)', cat: 'dhikr', xp: 20 },
+      { id: 't12', text: 'আলহামদুলিল্লাহ (২০০ বার)', cat: 'dhikr', xp: 20 },
+      { id: 't13', text: 'আল্লাহু আকবার (২০০ বার)', cat: 'dhikr', xp: 20 },
+      { id: 't14', text: 'লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ (২০০ বার)', cat: 'dhikr', xp: 25 },
+      { id: 't15', text: 'লা ইলাহা ইল্লাল্লাহ (২০০ বার)', cat: 'dhikr', xp: 25 },
+      { id: 't16', text: 'সুবহানাল্লাহি ওয়া বিহামদিহি (১০০ বার)', cat: 'dhikr', xp: 15 },
+      { id: 't17', text: 'রাব্বি ইন্নি লিমা আনজালতা ইলাইয়া মিন খায়রিন ফাকির (৫০ বার)', cat: 'dhikr', xp: 20 },
+      { id: 't18', text: 'আল্লাহুম্মা আইন্নি আলা জিকরিকা ওয়া শুকরিকা ওয়া হুসনি ইবাদাতিক (২০ বার)', cat: 'dhikr', xp: 15 },
+      { id: 't19', text: 'আল্লাহুম্মা ইন্নাকা আফুউউন তুহিব্বুল আফওয়া ফাফু আন্নি (৫০ বার)', cat: 'dhikr', xp: 20 },
+      { id: 't20', text: 'সকাল বেলার নিয়মিত মাসনুন জিকিরসমূহ সম্পন্ন করা', cat: 'dhikr', xp: 25 },
+      { id: 't21', text: 'সন্ধ্যা/রাতের মাসনুন জিকিরসমূহ সম্পন্ন করা', cat: 'dhikr', xp: 25 },
+
+      // 💼 ক্যারিয়ার ও স্টাডি (career)
+      { id: 't22', text: '🧠 Django — Course / Practice / DRF Project (৩ ঘণ্টা)', cat: 'career', xp: 80 },
+      { id: 't23', text: '💼 WordPress — Fiverr Gigs বা Client এর কাজ (২ ঘণ্টা)', cat: 'career', xp: 60 },
+      { id: 't24', text: '🇬🇧 English — Podcast শোনা / ডায়েরি রাইটিং (৩০ মিনিট)', cat: 'career', xp: 40 },
+      { id: 't25', text: '💻 GitHub — আজ একটি প্রজেক্টে মিনিমাম ১টি Commit করা', cat: 'career', xp: 35 },
+      { id: 't26', text: '🔎 Fiverr — Buyer Request ও গিগস ইম্প্রেশন চেক করা', cat: 'career', xp: 20 },
+      { id: 't27', text: '🎓 Academic Study — ক্লাস প্রিপারেশন বা এক্সামের পড়ালেখা', cat: 'career', xp: 50 },
+      { id: 't28', text: '📝 রিপোর্ট রাইটিং — নিয়মিত যেকোনো একটি প্র্যাকটিক্যাল রিপোর্ট লেখা', cat: 'career', xp: 40 },
+
+      // 🌱 লাইফস্টাইল (lifestyle)
+      { id: 't29', text: '👁️ চোখের হেফাজত — স্ক্রিন ও বাইরের অপদৃষ্টি থেকে বিরত থাকা', cat: 'lifestyle', xp: 60 },
+      { id: 't30', text: '❤️ প্রতিদিন কিছু দান করা (কমপক্ষে ১০ টাকা)', cat: 'lifestyle', xp: 30 },
+      { id: 't31', text: '📱 সোশ্যাল মিডিয়া বা হোয়াটসঅ্যাপে একটি মোটিভেশনাল ইসলামিক কোট শেয়ার', cat: 'lifestyle', xp: 15 },
+      { id: 't32', text: '🛡️ সকল প্রকার ছোট-বড় গুনাহের কাজ থেকে নিজেকে বাঁচানো', cat: 'lifestyle', xp: 100 },
+      { id: 't33', text: '🥗 হেলথ ও ডায়েট ফলো করা (ডাঃ জাহাঙ্গীর কবিরের গাইডলাইন অনুযায়ী)', cat: 'lifestyle', xp: 35 },
+      { id: 't34', text: '🌙 ঘুমানোর আগে — আগামীকালের কাজের সুন্দর একটি নিখুঁত প্ল্যান করা', cat: 'lifestyle', xp: 20 }
+    ];
+
+    // Tracker State Management with enhanced tracking metrics
+    let state = {
+      completedIds: [],
+      streak: 0,
+      lastResetDate: '',
+      history: {} // structure: { 'YYYY-MM-DD': completionPercentage }
+    };
+
+    let activeCategory = 'all';
+    let activeStatus = 'all';
+    let searchQuery = '';
+    let currentView = 'daily'; // 'daily' or 'monthly'
+
+    // Calendar state pointers
+    let calendarDate = new Date(); // Points to currently browsed month
+
+    // Bengali Month Name Constants
+    const BN_MONTHS = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
+
+    // Standardized ISO YYYY-MM-DD format builder
+    function getFormattedDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // Convert digits to Bengali representation helper
+    function toBengaliDigits(num) {
+      const enDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).split('').map(char => {
+        const index = enDigits.indexOf(char);
+        return index !== -1 ? bnDigits[index] : char;
+      }).join('');
+    }
+
+    // Initialize Synthesized Audio Click feedback
+    function playChime() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const playNote = (frequency, startTime, duration) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(frequency, startTime);
+          
+          gain.gain.setValueAtTime(0.15, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(startTime);
+          osc.stop(startTime + duration);
+        };
+        
+        const now = audioCtx.currentTime;
+        playNote(523.25, now, 0.15); // C5
+        playNote(659.25, now + 0.08, 0.25); // E5
+      } catch (e) {}
+    }
+
+    // Generate Confetti celebration
+    function makeConfetti() {
+      const colors = ['#34d399', '#38bdf8', '#fbbf24', '#f43f5e', '#a78bfa', '#2dd4bf'];
+      const container = document.getElementById('confetti-container');
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 1.5 + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        container.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 3500);
+      }
+    }
+
+    // Toggle View Tabs (Daily vs Monthly)
+    function switchView(view) {
+      currentView = view;
+      const dailyBtn = document.getElementById('view-btn-daily');
+      const monthlyBtn = document.getElementById('view-btn-monthly');
+      const dailyView = document.getElementById('daily-view');
+      const monthlyView = document.getElementById('monthly-view');
+
+      if (view === 'daily') {
+        dailyBtn.className = "flex-1 py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 bg-white text-teal-800 shadow-sm";
+        monthlyBtn.className = "flex-1 py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-800";
+        dailyView.classList.remove('hidden');
+        monthlyView.classList.add('hidden');
+      } else {
+        monthlyBtn.className = "flex-1 py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 bg-white text-teal-800 shadow-sm";
+        dailyBtn.className = "flex-1 py-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-800";
+        dailyView.classList.add('hidden');
+        monthlyView.classList.remove('hidden');
+        
+        // Refresh Monthly elements
+        renderMonthlyCalendar();
+        calculateMonthlyStats();
+      }
+    }
+
+    // Initialize application and fetch data
+    function initTracker() {
+      const saved = localStorage.getItem('jamil_dashboard_premium_state');
+      if (saved) {
+        state = JSON.parse(saved);
+        // Correct previous version dates gracefully if any
+        if (state.lastResetDate && state.lastResetDate.includes('/')) {
+          state.lastResetDate = getFormattedDateKey(new Date());
+          saveState();
+        }
+      } else {
+        state.lastResetDate = getFormattedDateKey(new Date());
+        saveState();
+      }
+
+      // Check for automatic new day transition
+      const todayKey = getFormattedDateKey(new Date());
+      if (state.lastResetDate !== todayKey) {
+        const totalItems = DEFAULT_TASKS.length;
+        const completionRate = Math.round((state.completedIds.length / totalItems) * 100);
+        
+        // Save previous day progress to history log standard key YYYY-MM-DD
+        if (state.lastResetDate) {
+          state.history[state.lastResetDate] = completionRate;
+        }
+
+        // Streak algorithm
+        if (state.completedIds.length === totalItems) {
+          state.streak += 1;
+        } else if (state.completedIds.length < (totalItems / 2)) {
+          state.streak = 0;
+        }
+
+        state.completedIds = [];
+        state.lastResetDate = todayKey;
+        saveState();
+      }
+
+      renderTasks();
+      updateDashboardStats();
+      renderHistoryChart();
+      lucide.createIcons();
+    }
+
+    function saveState() {
+      localStorage.setItem('jamil_dashboard_premium_state', JSON.stringify(state));
+    }
+
+    // Dynamic Task Rendering engine
+    function renderTasks() {
+      const holder = document.getElementById('tasks-holder');
+      holder.innerHTML = '';
+
+      let filtered = DEFAULT_TASKS;
+
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(t => t.cat === activeCategory);
+      }
+
+      if (searchQuery.trim() !== '') {
+        filtered = filtered.filter(t => t.text.toLowerCase().includes(searchQuery.toLowerCase()));
+      }
+
+      if (activeStatus === 'pending') {
+        filtered = filtered.filter(t => !state.completedIds.includes(t.id));
+      } else if (activeStatus === 'completed') {
+        filtered = filtered.filter(t => state.completedIds.includes(t.id));
+      }
+
+      if (filtered.length === 0) {
+        holder.innerHTML = `
+          <div class="text-center py-10 px-4 bg-white rounded-3xl border border-slate-100/60 custom-shadow">
+            <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="info" class="w-6 h-6 text-slate-300"></i>
+            </div>
+            <p class="text-xs text-slate-400 font-semibold">কোনো টাস্ক পাওয়া যায়নি!</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filtered.forEach(task => {
+        const done = state.completedIds.includes(task.id);
+        
+        const cardBgClass = done 
+          ? 'bg-emerald-50/40 border-emerald-100/80 done-opacity' 
+          : 'bg-white border-slate-100';
+
+        const checkboxClass = done 
+          ? 'bg-emerald-500 border-emerald-500 text-white shadow-emerald-100' 
+          : 'bg-white border-slate-300 hover:border-teal-500';
+
+        const categoryMeta = {
+          namaz: { label: 'সালাত ও কুরআন', color: 'bg-emerald-50 text-emerald-700' },
+          dhikr: { label: 'জিকির ও দোয়া', color: 'bg-cyan-50 text-cyan-700' },
+          career: { label: 'ক্যারিয়ার', color: 'bg-teal-50 text-teal-700 font-bold' },
+          lifestyle: { label: 'লাইফস্টাইল', color: 'bg-amber-50 text-amber-700' }
+        };
+
+        const currentMeta = categoryMeta[task.cat];
+
+        const card = document.createElement('div');
+        card.className = `task-card flex items-center justify-between gap-3 p-4 rounded-2xl border ${cardBgClass} custom-shadow cursor-pointer select-none`;
+        card.setAttribute('onclick', `toggleTask('${task.id}')`);
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <div class="w-6 h-6 rounded-full border-2 ${checkboxClass} flex items-center justify-center shrink-0 transition-all duration-300">
+              ${done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold ${done ? 'line-through text-slate-400' : 'text-slate-700'} leading-relaxed">${task.text}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${currentMeta.color}">${currentMeta.label}</span>
+            <span class="text-[9px] font-bold text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded-md">+${task.xp} XP</span>
+          </div>
+        `;
+
+        holder.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Toggle Checkmark & trigger animations
+    function toggleTask(id) {
+      const index = state.completedIds.indexOf(id);
+      if (index > -1) {
+        state.completedIds.splice(index, 1);
+      } else {
+        state.completedIds.push(id);
+        playChime();
+        
+        if (state.completedIds.length === DEFAULT_TASKS.length) {
+          makeConfetti();
+        }
+      }
+
+      saveState();
+      renderTasks();
+      updateDashboardStats();
+      renderHistoryChart();
+      
+      // Update Monthly views if active in background
+      if (currentView === 'monthly') {
+        renderMonthlyCalendar();
+        calculateMonthlyStats();
+      }
+    }
+
+    // Handle Live Search Input
+    function handleSearch() {
+      searchQuery = document.getElementById('search-input').value;
+      renderTasks();
+    }
+
+    // Filter Category Tabs
+    function filterCategory(categoryName) {
+      activeCategory = categoryName;
+
+      const tabs = document.querySelectorAll('#filter-tabs button');
+      tabs.forEach(tab => {
+        tab.className = "px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-600 hover:bg-teal-50 border border-slate-100/50 transition-all flex items-center gap-1.5";
+      });
+
+      const currentActive = document.getElementById(`tab-${categoryName}`);
+      if (currentActive) {
+        currentActive.className = "px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-teal-600 text-white shadow-md transition-all flex items-center gap-1.5";
+      }
+
+      renderTasks();
+    }
+
+    // Handle Status Filter Submenus
+    function setStatusFilter(status) {
+      activeStatus = status;
+      const statusButtons = ['all', 'pending', 'completed'];
+      
+      statusButtons.forEach(btn => {
+        const element = document.getElementById(`status-${btn}`);
+        if (btn === status) {
+          element.className = "font-bold text-teal-600";
+        } else {
+          element.className = "hover:text-teal-600 text-slate-500";
+        }
+      });
+
+      renderTasks();
+    }
+
+    // Dynamic Level Up & Stats System
+    function updateDashboardStats() {
+      const total = DEFAULT_TASKS.length;
+      const doneCount = state.completedIds.length;
+      const percentage = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      let totalXP = 0;
+      DEFAULT_TASKS.forEach(t => {
+        if (state.completedIds.includes(t.id)) {
+          totalXP += t.xp;
+        }
+      });
+
+      document.getElementById('progress-percentage').textContent = `${percentage}%`;
+      document.getElementById('xp-counter').textContent = `+${totalXP} XP অর্जित`;
+      document.getElementById('progress-count-label').textContent = `${doneCount}/${total}`;
+      document.getElementById('streak-days').textContent = state.streak;
+
+      document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+
+      const circle = document.getElementById('svg-circle-fill');
+      const circumference = 213.6;
+      const offset = circumference - (percentage / 100) * circumference;
+      circle.strokeDashoffset = offset;
+
+      const badgeElement = document.getElementById('user-badge');
+      if (percentage === 100) {
+        badgeElement.textContent = "🏆 সফল মুজাহিদ";
+        badgeElement.className = "bg-emerald-500/20 text-emerald-200 border border-emerald-400 px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-bold";
+      } else if (percentage >= 70) {
+        badgeElement.textContent = "🚀 নিয়মিত কর্মবীর";
+        badgeElement.className = "bg-teal-500/20 text-teal-100 border border-teal-300 px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-bold";
+      } else if (percentage >= 40) {
+        badgeElement.textContent = "⚡ আত্মিক যাত্রী";
+        badgeElement.className = "bg-amber-500/20 text-amber-100 border border-amber-300 px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-bold";
+      } else {
+        badgeElement.textContent = "🕌 দ্বীনের মুসাফির";
+        badgeElement.className = "bg-white/10 text-teal-50 border border-white/20 px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 font-bold";
+      }
+    }
+
+    // Dynamic History Bar Chart Renderer
+    function renderHistoryChart() {
+      const chartContainer = document.getElementById('history-chart');
+      chartContainer.innerHTML = '';
+
+      const last7Days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        last7Days.push(getFormattedDateKey(d));
+      }
+
+      last7Days.forEach(dateKey => {
+        let percentage = state.history[dateKey] || 0;
+        
+        const todayKey = getFormattedDateKey(new Date());
+        if (dateKey === todayKey) {
+          const total = DEFAULT_TASKS.length;
+          percentage = total > 0 ? Math.round((state.completedIds.length / total) * 100) : 0;
+        }
+
+        const dateParts = dateKey.split('-'); // YYYY-MM-DD
+        const displayDay = dateParts[2] + '/' + dateParts[1];
+
+        const barCol = document.createElement('div');
+        barCol.className = "flex flex-col items-center flex-1 h-full justify-end";
+
+        let barColor = 'bg-slate-200';
+        if (percentage >= 80) barColor = 'bg-emerald-500 shadow-md shadow-emerald-100';
+        else if (percentage >= 40) barColor = 'bg-teal-500 shadow-md shadow-teal-50';
+        else if (percentage > 0) barColor = 'bg-amber-400';
+
+        barCol.innerHTML = `
+          <span class="text-[9px] text-slate-500 font-bold mb-1">${percentage}%</span>
+          <div class="w-full ${barColor} rounded-t-lg transition-all duration-1000 ease-out" style="height: ${Math.max(percentage, 5)}%"></div>
+          <span class="text-[9px] text-slate-400 mt-1.5 block shrink-0 font-medium">${displayDay}</span>
+        `;
+        
+        chartContainer.appendChild(barCol);
+      });
+    }
+
+    // -------------------------------------------------------------
+    // INTERACTIVE MONTHLY CALENDAR GRID & ANALYTICS RENDERING ENGINE
+    // -------------------------------------------------------------
+    function renderMonthlyCalendar() {
+      const grid = document.getElementById('calendar-days-grid');
+      grid.innerHTML = '';
+
+      // Update Calendar Header Title (BN representation)
+      const currentYearBn = toBengaliDigits(calendarDate.getFullYear());
+      const currentMonthBn = BN_MONTHS[calendarDate.getMonth()];
+      document.getElementById('calendar-month-year').textContent = `${currentMonthBn} ${currentYearBn}`;
+
+      // Get first day of the current selected month
+      const firstDayInstance = new Date(calendarDate.getFullYear(), calendarDate.getMonth(), 1);
+      // In JS,getDay() returns Sun=0, Mon=1, ..., Sat=6. We need Sat as 1st column in our labels
+      // Custom mapping: Sat=0, Sun=1, Mon=2, Tue=3, Wed=4, Thu=5, Fri=6
+      const standardDayOfWeek = firstDayInstance.getDay(); // 0-6
+      const banyWeekDayOffset = (standardDayOfWeek + 1) % 7; // Map so Saturday starts grid index 0
+
+      // Number of days in current month
+      const daysInMonth = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 0).getDate();
+
+      // Render Empty Prefixes
+      for (let i = 0; i < banyWeekDayOffset; i++) {
+        const emptyCell = document.createElement('span');
+        emptyCell.className = "py-2";
+        grid.appendChild(emptyCell);
+      }
+
+      // Render Days
+      for (let day = 1; day <= daysInMonth; day++) {
+        const currentDateInstance = new Date(calendarDate.getFullYear(), calendarDate.getMonth(), day);
+        const dayKey = getFormattedDateKey(currentDateInstance);
+        
+        // Fetch performance
+        let percentage = state.history[dayKey] || 0;
+        const todayKey = getFormattedDateKey(new Date());
+
+        if (dayKey === todayKey) {
+          const total = DEFAULT_TASKS.length;
+          percentage = total > 0 ? Math.round((state.completedIds.length / total) * 100) : 0;
+        }
+
+        // Determine badge styling based on performance level
+        let bgStyleClass = "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/50";
+        if (percentage >= 80) {
+          bgStyleClass = "bg-emerald-500 text-white shadow-sm shadow-emerald-100 hover:bg-emerald-600";
+        } else if (percentage >= 40) {
+          bgStyleClass = "bg-teal-500 text-white shadow-sm hover:bg-teal-600";
+        } else if (percentage > 0) {
+          bgStyleClass = "bg-amber-400 text-amber-950 hover:bg-amber-500";
+        }
+
+        // Highlight today
+        if (dayKey === todayKey) {
+          bgStyleClass += " ring-2 ring-teal-600 ring-offset-2";
+        }
+
+        const dayNode = document.createElement('button');
+        dayNode.className = `w-9 h-9 mx-auto rounded-full text-xs font-extrabold flex items-center justify-center transition-all ${bgStyleClass}`;
+        dayNode.textContent = toBengaliDigits(day);
+        dayNode.setAttribute('onclick', `showDayDetail('${dayKey}', ${day}, ${percentage})`);
+
+        grid.appendChild(dayNode);
+      }
+    }
+
+    // Change Month back and forth
+    function changeMonth(direction) {
+      calendarDate.setMonth(calendarDate.getMonth() + direction);
+      renderMonthlyCalendar();
+      calculateMonthlyStats();
+    }
+
+    // Calculate Dynamic monthly metrics
+    function calculateMonthlyStats() {
+      const year = calendarDate.getFullYear();
+      const month = calendarDate.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let activeDaysCount = 0;
+      let perfectDaysCount = 0;
+      let cumulativePercentage = 0;
+      let totalTrackedDays = 0;
+
+      const todayKey = getFormattedDateKey(new Date());
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const currentDateInstance = new Date(year, month, day);
+        const dayKey = getFormattedDateKey(currentDateInstance);
+
+        let percentage = 0;
+        let isTracked = false;
+
+        if (dayKey === todayKey) {
+          const total = DEFAULT_TASKS.length;
+          percentage = total > 0 ? Math.round((state.completedIds.length / total) * 100) : 0;
+          if (state.completedIds.length > 0) isTracked = true;
+        } else if (state.history[dayKey] !== undefined) {
+          percentage = state.history[dayKey];
+          isTracked = true;
+        }
+
+        if (percentage > 0) {
+          activeDaysCount++;
+          cumulativePercentage += percentage;
+          totalTrackedDays++;
+        }
+        if (percentage >= 80) {
+          perfectDaysCount++;
+        }
+      }
+
+      const monthlyAverage = totalTrackedDays > 0 ? Math.round(cumulativePercentage / totalTrackedDays) : 0;
+
+      document.getElementById('monthly-avg').textContent = `${toBengaliDigits(monthlyAverage)}%`;
+      document.getElementById('monthly-perfect').textContent = `${toBengaliDigits(perfectDaysCount)} দিন`;
+      document.getElementById('monthly-active').textContent = `${toBengaliDigits(activeDaysCount)} দিন`;
+    }
+
+    // Show day detail tooltip dynamic banner
+    function showDayDetail(dayKey, day, percentage) {
+      const detailPanel = document.getElementById('day-detail-panel');
+      const dateParts = dayKey.split('-');
+      
+      const formattedDateLabel = `${toBengaliDigits(day)}ই ${BN_MONTHS[parseInt(dateParts[1]) - 1]} ${toBengaliDigits(dateParts[0])}`;
+      document.getElementById('detail-date-label').textContent = formattedDateLabel;
+
+      let msg = "";
+      if (percentage === 0) {
+        msg = "এই দিনটিতে এখনো কোনো কাজের ট্র্যাকিং করা হয়নি।";
+      } else {
+        const earnedXp = DEFAULT_TASKS.reduce((accum, curr) => {
+          return accum + (percentage >= 50 ? curr.xp : Math.round(curr.xp * (percentage/100)));
+        }, 0);
+        msg = `সেদিন আপনি সফলভাবে ${toBengaliDigits(percentage)}% কাজ সম্পন্ন করেছেন এবং আনুমানিক প্রায় +${toBengaliDigits(earnedXp)} XP অর্জন করেছেন!`;
+      }
+
+      document.getElementById('detail-desc').textContent = msg;
+      
+      detailPanel.classList.remove('hidden');
+      detailPanel.className = "bg-teal-50/50 border border-teal-100/60 rounded-3xl p-4 text-center animate-pulse";
+      setTimeout(() => {
+        detailPanel.className = "bg-teal-50/50 border border-teal-100/60 rounded-3xl p-4 text-center";
+      }, 300);
+    }
+
+    // Modal Handling Engine for Custom Dialogs
+    let currentModalAction = null;
+
+    function openModal(title, desc, confirmText, confirmCallback) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.textContent = confirmText;
+      
+      confirmBtn.onclick = () => {
+        confirmCallback();
+        closeModal();
+      };
+
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      openModal(
+        'নতুন দিন শুরু করুন',
+        'আজকের সফল কাজের রুটিন রিসেট করে কি নতুন দিনের ট্র্যাকিং শুরু করতে চান? এটি আজকের সম্পন্ন করা টাস্কগুলো রিসেট করে দিবে।',
+        'হ্যাঁ, শুরু করুন',
+        () => {
+          if (state.completedIds.length === DEFAULT_TASKS.length) {
+            state.streak += 1;
+          }
+          
+          const currentDayStr = getFormattedDateKey(new Date());
+          const total = DEFAULT_TASKS.length;
+          state.history[currentDayStr] = Math.round((state.completedIds.length / total) * 100);
+
+          state.completedIds = [];
+          state.lastResetDate = getFormattedDateKey(new Date());
+          saveState();
+          renderTasks();
+          updateDashboardStats();
+          renderHistoryChart();
+          
+          if (currentView === 'monthly') {
+            renderMonthlyCalendar();
+            calculateMonthlyStats();
+          }
+        }
+      );
+    }
+
+    function confirmMarkAll() {
+      openModal(
+        'সবগুলো টাস্ক সম্পন্ন করুন',
+        'আপনি কি নিশ্চিত যে আপনি আজকের সবগুলো টাস্ক এক ক্লিকে সফল চিহ্নিত করতে চান?',
+        'হ্যাঁ, নিশ্চিত',
+        () => {
+          state.completedIds = DEFAULT_TASKS.map(t => t.id);
+          saveState();
+          renderTasks();
+          updateDashboardStats();
+          renderHistoryChart();
+          makeConfetti();
+          
+          if (currentView === 'monthly') {
+            renderMonthlyCalendar();
+            calculateMonthlyStats();
+          }
+        }
+      );
+    }
+
+    // Loader Trigger
+    window.onload = function() {
+      initTracker();
+    };
+  </script>
+</body>
+</html>
